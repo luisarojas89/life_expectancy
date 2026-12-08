@@ -1,0 +1,11 @@
+# Framework para el dashboard 
+streamlit>=1.50
+
+# Manipulación, limpieza y análisis de estructuras de datos
+pandas>=2.1
+
+# Operaciones matemáticas
+numpy>=1.26
+
+# Gráficos y visualizaciones
+plotly>=5.20
