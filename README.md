@@ -125,14 +125,44 @@ Los registros de menor esperanza de vida incluyen países como Sierra Leona, Mal
 └── README.md                 # Documentación del proyecto
 ```
 
-## 8. Autoría
+## 8. Instalación y ejecución
+1. Instalar los requisitos previos
+- Python 3.10 o superior.
+- Git.
+
+2. Clonar el repositorio
+Abre una terminal y ejecuta los siguientes comandos para descargar el proyecto y acceder a su carpeta:
+
+```git clone URL_DE_TU_REPOSITORIO.git
+cd NOMBRE_DEL_REPOSITORIO```
+
+La URL se encuentra en la sección *Code*, *Local* y copias el HTTPS.
+
+3. Instalar las dependencias
+Con el entorno virtual activado, instala las librerías necesarias para ejecutar la aplicación:
+
+```
+pip install -r requirements.txt
+```
+
+4. Ejecutar la aplicación
+Inicia la aplicación con Streamlit:
+
+```
+streamlit run app.py
+```
+
+5. Abrir aplicación
+Una vez ejecutado el comando, Streamlit iniciará un servidor local y mostrará una dirección en la terminal. Abre la siguiente dirección en tu navegador: http://localhost:8501
+
+## 9. Autoría
 
 - **Estudiante:** Luisa Fernanda Yara Rojas
 - **Curso:** Programación para el análisis de datos (203008069)
 - **Universidad:** Universidad Nacional Abierta y a Distancia (UNAD)
 - **Fecha:** Diciembre de 2026
 
-## 9. Referencias
+## 10. Referencias
 
 Rajarshi, K. (2018). *Life expectancy (WHO)* [Conjunto de datos]. Kaggle. https://www.kaggle.com/datasets/kumarajarshi/life-expectancy-who
 
