@@ -11,7 +11,7 @@
 
 ¿Cómo se relacionan las condiciones de salud, educación y desarrollo económico con la esperanza de vida de una población?
 
-Este proyecto busca responder esa pregunta mediante un análisis exploratorio de datos (EDA) y el desarrollo de un dashboard interactivo con **Python y Streamlit**. La aplicación transforma datos de indicadores internacionales de salud y desarrollo en información visual, comprensible y útil para la toma de decisiones.
+Este proyecto busca responder esa pregunta mediante un análisis exploratorio de datos (EDA) y el desarrollo de un dashboard interactivo con Python y Streamlit. La aplicación transforma datos de indicadores internacionales de salud y desarrollo en información visual, comprensible y útil para la toma de decisiones.
 
 El dashboard presenta los principales resultados del análisis realizado en el marco del curso *Programación para el análisis de datos*, de la Universidad Nacional Abierta y a Distancia (UNAD). Está dirigido tanto a usuarios con conocimientos técnicos como a personas sin formación estadística, por lo que combina visualizaciones interactivas, explicaciones en lenguaje sencillo y validación estadística.
 
@@ -19,7 +19,7 @@ El dashboard presenta los principales resultados del análisis realizado en el m
 
 Se utilizó el conjunto de datos [Life Expectancy (WHO)](https://www.kaggle.com/datasets/kumarajarshi/life-expectancy-who), publicado por K. Rajarshi (2018) en Kaggle, que integra información del Observatorio Mundial de la Salud de la OMS y datos económicos de Naciones Unidas.
 
-El conjunto contiene **2.938 registros de 193 países**, correspondientes al periodo 2000–2015, e incluye la esperanza de vida y 19 indicadores relacionados con:
+El conjunto contiene 2.938 registros de 193 países, correspondientes al periodo 2000–2015, e incluye la esperanza de vida y 19 indicadores relacionados con:
 
 - Mortalidad y condiciones de salud.
 - Cobertura de vacunación.
