@@ -133,8 +133,10 @@ Los registros de menor esperanza de vida incluyen países como Sierra Leona, Mal
 2. Clonar el repositorio
 Abre una terminal y ejecuta los siguientes comandos para descargar el proyecto y acceder a su carpeta:
 
-```git clone URL_DE_TU_REPOSITORIO.git
-cd NOMBRE_DEL_REPOSITORIO```
+```
+git clone URL_DE_TU_REPOSITORIO.git
+cd NOMBRE_DEL_REPOSITORIO
+```
 
 La URL se encuentra en la sección *Code*, *Local* y copias el HTTPS.
 
