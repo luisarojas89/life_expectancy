@@ -1,9 +1,9 @@
 # ¿De qué depende cuánto vivimos?
 ### Dashboard interactivo de esperanza de vida (2000–2015)
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](url_streamlit) # AÑADIR 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)]([url_streamlit](https://share.streamlit.io/) 
 
-**Dashboard en producción:** [Explorar aplicación en Streamlit](url_dashboard) # AÑADIR
+**Dashboard en producción:** [Explorar aplicación en Streamlit](https://lifeexpectancy-2015oms.streamlit.app/) 
 
 ---
 
