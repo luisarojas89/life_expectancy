@@ -9,3 +9,9 @@ numpy>=1.26
 
 # Gráficos y visualizaciones
 plotly>=5.20
+
+# Ingesta de datos Kaggle
+kagglehub==0.3.12
+
+# Estadística y análisis de datos
+scipy>=1.13
