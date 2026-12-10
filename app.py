@@ -23,6 +23,11 @@ df= kagglehub.load_dataset(
 # Limpiar espacios en los nombres de las columnas
 df.columns= df.columns.str.strip()
 
+# Variables
+ORDEN_EDUCACION= ["Menos de 9 años","De 9 a 12 años","De 12 a 15 años","15 años o más"]
+COLORES_ESTADOS= {"Desarrollado": "green", "En desarrollo": "orange"}
+ORDEN_ESTADOS= ["Desarrollado", "En desarrollo"]
+
 # Crear columna de nivel de desarrollo
 df["Estado"]= df["Status"].replace({
     "Developed": "Desarrollado",
@@ -32,9 +37,9 @@ df["Estado"]= df["Status"].replace({
 # Crear grupos de escolaridad
 df["Nivel educativo"]= pd.cut(
     df["Schooling"],
-    bins=[0, 9, 12, 15, 25],
-    labels=["Menos de 9 años", "De 9 a 12 años",
-            "De 12 a 15 años", "15 años o más"]
+    bins=[0, 9, 12, 15, 25,np.inf],
+    right=False,
+    labels=ORDEN_EDUCACION
 )
 
 # Configuración de la página
@@ -46,25 +51,31 @@ st.set_page_config(
 
 st.title("¿De qué depende cuánto vivimos?")
 st.markdown(
-    "Esperanza de vida a nivel mundial entre los años 2000 y 2015 de 193 países."
-    "Este tablero resume qué condiciones de salud, educación y economía pueden influir en los países con mayor años de vida."
-    "Puede navegarlos a través de las pestañas y los filtros para explorar la información."
+    "Esperanza de vida a nivel mundial entre los años 2000 y 2015 de 193 países. "
+    "Este tablero resume qué condiciones de salud, educación y economía pueden influir en los países con mayor años de vida. "
+    "Puede navegarlos a través de las pestañas y los filtros para explorar la información. "
 )
 
 # Creación de filtros
 st.sidebar.title("Filtros")
 
-estados= st.sidebar.multiselect(
-    "Nivel de desarrollo",
-    ["Desarrollado", "En desarrollo"],
-    default=["Desarrollado", "En desarrollo"]
-)
-
+# Periodo de tiempo
 anio= st.sidebar.slider(
     "Seleccionar periodo",
     int(df["Year"].min()),
     int(df["Year"].max()),
-    (int(df["Year"].min()), int(df["Year"].max()))
+    (int(df["Year"].min()), int(df["Year"].max())),
+    key="anio"
+)
+
+# Estados
+estados= st.sidebar.multiselect(
+    "Nivel de desarrollo",
+    ORDEN_ESTADOS,
+    default=[],
+    placeholder="Todos los estados",
+    help="Deja el filtro vacío para ver todos los estados.",
+    key='estados'
 )
 
 # País
@@ -74,7 +85,8 @@ pais_seleccionado= st.sidebar.multiselect(
     options=paises,
     default=[],
     placeholder="Todos los países",
-    help="Deja el filtro vacío si quieres ver todos los países."
+    help="Deja el filtro vacío para ver todos los países.",
+    key="paises"
 )
 
 # Aplicar filtros
@@ -85,35 +97,48 @@ df_filtrado= df[
     (df["Country"].isin(pais_seleccionado))
 ]
 
-if pais_seleccionado:
-    df_filtrado= df_filtrado[df_filtrado["Country"].isin(pais_seleccionado)]
-    
-# Validar que hayan datos
-if len(df_filtrado)== 0:
-    st.warning("No hay datos para los filtros seleccionados.")
-    st.stop()
 
 # Filtro de escolaridad
 max_escolaridad = int(round(df["Schooling"].max()))
 escolaridad = st.sidebar.slider(
-    "Años de escolaridad",
+    "Años de escolaridad promedio",
     min_value=0,
     max_value=max_escolaridad,
     value=(0, max_escolaridad),
-    step=1
+    step=1,
+    key="escolaridad"
 )
 
+# Función para limpiar los filtros
+def limpiar_filtros():
+    st.session_state.pop("anio", None)
+    st.session_state.pop("estados", None)
+    st.session_state.pop("paises", None)
+    st.session_state.pop("escolaridad", None)
+
+
+# Botón para restablecer los filtros
+st.sidebar.button("Restablecer filtros", on_click=limpiar_filtros)
+
 # Aplicar filtros
-df_filtrado = df[
-    (df["Estado"].isin(estados)) &
-    (df["Year"].between(anio[0], anio[1])) &
-    (df["Country"].isin(pais_seleccionado)) &
-    (df["Schooling"].isna() | (df["Schooling"].round().between(escolaridad[0], escolaridad[1])))
-]
-# Comprobar que existan datos
-if len(df_filtrado)== 0:
-    st.warning("No hay datos para los filtros seleccionados.")
-    st.stop()
+mascara = (
+    df["Estado"].isin(estados) &
+    (df["Year"] >= anio[0]) &
+    (df["Year"] <= anio[1])
+)
+
+# Filtrar por país si se seleccionó 
+if pais_seleccionado:
+    mascara = mascara & df["Country"].isin(pais_seleccionado)
+
+# Filtrar por escolaridad, conservando los valores vacíos
+mascara = mascara & (
+    df["Schooling"].isna() |
+    df["Schooling"].round().between(escolaridad[0], escolaridad[1])
+)
+
+# Crear el DataFrame filtrado
+df_filtrado = df[mascara]
 
 # Creación de pestañas
 tab1, tab2, tab3, tab4, tab5= st.tabs([
@@ -123,11 +148,6 @@ tab1, tab2, tab3, tab4, tab5= st.tabs([
     "Validación estadística",
     "Acerca del análisis"
 ])
-
-# Variables
-ORDEN_EDUCACION= ["Menos de 9 años","De 9 a 12 años","De 12 a 15 años","15 años o más"]
-COLORES_ESTADOS= {"Desarrollado": "green", "En desarrollo": "orange"}
-ORDEN_ESTADOS= ["Desarrollado", "En desarrollo"]
 
 # Pestaña 1: Principales hallazgos
 
