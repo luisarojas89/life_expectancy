@@ -37,7 +37,7 @@ df["Estado"]= df["Status"].replace({
 # Crear grupos de escolaridad
 df["Nivel educativo"]= pd.cut(
     df["Schooling"],
-    bins=[0, 9, 12, 15, 25,np.inf],
+    bins=[0, 9, 12, 15, np.inf],
     right=False,
     labels=ORDEN_EDUCACION
 )
@@ -121,24 +121,12 @@ def limpiar_filtros():
 st.sidebar.button("Restablecer filtros", on_click=limpiar_filtros)
 
 # Aplicar filtros
-mascara = (
-    df["Estado"].isin(estados) &
-    (df["Year"] >= anio[0]) &
-    (df["Year"] <= anio[1])
-)
-
-# Filtrar por país si se seleccionó 
-if pais_seleccionado:
-    mascara = mascara & df["Country"].isin(pais_seleccionado)
-
-# Filtrar por escolaridad, conservando los valores vacíos
-mascara = mascara & (
-    df["Schooling"].isna() |
-    df["Schooling"].round().between(escolaridad[0], escolaridad[1])
-)
-
-# Crear el DataFrame filtrado
-df_filtrado = df[mascara]
+df_filtrado = df[
+    (df["Year"].between(anio[0], anio[1])) &
+    (df["Estado"].isin(estados) if estados else True) &
+    (df["Country"].isin(pais_seleccionado) if pais_seleccionado else True) &
+    (df["Schooling"].isna() | df["Schooling"].between(escolaridad[0], escolaridad[1]))
+]
 
 # Creación de pestañas
 tab1, tab2, tab3, tab4, tab5= st.tabs([
